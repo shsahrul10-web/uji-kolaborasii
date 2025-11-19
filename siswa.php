@@ -89,6 +89,80 @@ include 'config.php';
             font-size: 28px;
             font-weight: 700;
         }
+        .form-container {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+        }
+        .form-container h2 {
+            color: #2c3e50;
+            margin-bottom: 25px;
+            font-size: 22px;
+            font-weight: 600;
+        }
+        form {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+        .form-group label {
+            margin-bottom: 8px;
+            color: #2c3e50;
+            font-weight: 600;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        input, select {
+            padding: 15px;
+            border: 2px solid #e1e8ed;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            background: white;
+        }
+        input:focus, select:focus {
+            border-color: #3498db;
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+            outline: none;
+        }
+        .button-group {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        button {
+            padding: 15px 30px;
+            background: linear-gradient(45deg, #27ae60, #2ecc71);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(39, 174, 96, 0.4);
+        }
+        .success-message {
+            background: rgba(39, 174, 96, 0.1);
+            color: #27ae60;
+            padding: 15px;
+            border-radius: 10px;
+            border-left: 4px solid #27ae60;
+            margin-bottom: 20px;
+        }
         .table-container {
             background: white;
             border-radius: 15px;
@@ -161,6 +235,9 @@ include 'config.php';
             .sidebar { width: 100%; height: auto; position: relative; }
             .main { margin-left: 0; width: 100%; }
             .header { flex-direction: column; text-align: center; }
+            .form-container { padding: 20px; }
+            form { grid-template-columns: 1fr; }
+            .button-group { flex-direction: column; }
             .table-container { overflow-x: auto; }
             table { min-width: 600px; }
         }
@@ -179,12 +256,46 @@ include 'config.php';
             <h1>Data Siswa</h1>
         </div>
 
+        <div class="form-container">
+            <h2>Tambah Data Siswa</h2>
+            <form action="siswa.php" method="POST">
+                <div class="form-group">
+                    <label for="nama_siswa">Nama Siswa:</label>
+                    <input type="text" id="nama_siswa" name="nama_siswa" required>
+                </div>
+                <div class="form-group">
+                    <label for="jenis_kelamin">Jenis Kelamin:</label>
+                    <select id="jenis_kelamin" name="jenis_kelamin" required>
+                        <option value="Laki-laki">Laki-laki</option>
+                        <option value="Perempuan">Perempuan</option>
+                    </select>
+                </div>
+                <div class="button-group">
+                    <button type="submit" name="submit">Tambah Siswa</button>
+                </div>
+            </form>
+
+            <?php
+            if (isset($_POST['submit'])) {
+                $nama_siswa = $_POST['nama_siswa'];
+                $jenis_kelamin = $_POST['jenis_kelamin'];
+
+                $sql = "INSERT INTO students (nama_siswa, jenis_kelamin) VALUES ('$nama_siswa', '$jenis_kelamin')";
+
+                if ($conn->query($sql) === TRUE) {
+                    echo "<div class='success-message'>Siswa berhasil ditambahkan.</div>";
+                } else {
+                    echo "<div class='success-message' style='background: rgba(231, 76, 60, 0.1); color: #e74c3c; border-left-color: #e74c3c;'>Error: " . $sql . "<br>" . $conn->error . "</div>";
+                }
+            }
+            ?>
+        </div>
+
         <div class="table-container">
             <table>
                 <thead>
                     <tr>
                         <th>No</th>
-                        <th>Foto Profil</th>
                         <th>Nama Siswa</th>
                         <th>Jenis Kelamin</th>
                         <th>Aksi</th>
@@ -200,13 +311,6 @@ include 'config.php';
                         while($row = $result->fetch_assoc()) {
                             echo "<tr>";
                             echo "<td>" . $no++ . "</td>";
-                            echo "<td>";
-                            if ($row["foto_profil"]) {
-                                echo "<img src='uploads/" . $row["foto_profil"] . "' alt='Foto Profil' style='width: 50px; height: 50px; border-radius: 50%; object-fit: cover; border: 2px solid #e1e8ed; box-shadow: 0 2px 8px rgba(0,0,0,0.1);'>";
-                            } else {
-                                echo "<div style='width: 50px; height: 50px; border-radius: 50%; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); display: flex; align-items: center; justify-content: center; font-size: 20px; color: white; font-weight: 600; border: 2px solid #e1e8ed; box-shadow: 0 2px 8px rgba(0,0,0,0.1);'>" . substr($row["nama_siswa"], 0, 1) . "</div>";
-                            }
-                            echo "</td>";
                             echo "<td>" . $row["nama_siswa"] . "</td>";
                             echo "<td>" . ($row["jenis_kelamin"] ? $row["jenis_kelamin"] : "-") . "</td>";
                             echo "<td>";
@@ -216,7 +320,7 @@ include 'config.php';
                             echo "</tr>";
                         }
                     } else {
-                        echo "<tr><td colspan='5' class='no-data'>Tidak ada data siswa.</td></tr>";
+                        echo "<tr><td colspan='4' class='no-data'>Tidak ada data siswa.</td></tr>";
                     }
                     ?>
                 </tbody>

@@ -14,6 +14,10 @@ $total_absensi = $result_total->fetch_assoc()['total'];
 $sql_hadir = "SELECT COUNT(*) as total FROM absensi WHERE kehadiran = 'Hadir'";
 $result_hadir = $conn->query($sql_hadir);
 $total_hadir = $result_hadir->fetch_assoc()['total'];
+
+$sql_tidak_hadir = "SELECT COUNT(*) as total FROM absensi WHERE kehadiran = 'Tidak Hadir'";
+$result_tidak_hadir = $conn->query($sql_tidak_hadir);
+$total_tidak_hadir = $result_tidak_hadir->fetch_assoc()['total'];
 ?>
 
 <!DOCTYPE html>
@@ -150,6 +154,10 @@ $total_hadir = $result_hadir->fetch_assoc()['total'];
             border-left: 5px solid #27ae60;
             background: linear-gradient(135deg, rgba(39, 174, 96, 0.1), rgba(39, 174, 96, 0.05));
         }
+        .stat.total-tidak-hadir {
+            border-left: 5px solid #e74c3c;
+            background: linear-gradient(135deg, rgba(231, 76, 60, 0.1), rgba(231, 76, 60, 0.05));
+        }
         .stat h2 {
             color: #2c3e50;
             font-size: 36px;
@@ -181,6 +189,7 @@ $total_hadir = $result_hadir->fetch_assoc()['total'];
 
         .stat:nth-child(1) { animation-delay: 0.1s; }
         .stat:nth-child(2) { animation-delay: 0.2s; }
+        .stat:nth-child(3) { animation-delay: 0.3s; }
 
         /* Additional classroom theme elements */
         .main::before {
@@ -216,7 +225,7 @@ $total_hadir = $result_hadir->fetch_assoc()['total'];
         <a href="dashboard.php" class="active">📊 Dashboard</a>
         <a href="siswa.php">👨‍🎓 Data Siswa</a>
         <a href="absensi.php">📝 Data Absensi</a>
-        <a href="logout.php">🚪 Logout</a>
+        <a href="logout.php">🚪 Keluar</a>
     </div>
     <div class="main">
         <div class="header">
@@ -235,6 +244,11 @@ $total_hadir = $result_hadir->fetch_assoc()['total'];
                 <span class="stat-icon">✅</span>
                 <h2><?php echo $total_hadir; ?></h2>
                 <p>Total Hadir</p>
+            </div>
+            <div class="stat total-tidak-hadir">
+                <span class="stat-icon">❌</span>
+                <h2><?php echo $total_tidak_hadir; ?></h2>
+                <p>Total Tidak Hadir</p>
             </div>
         </div>
     </div>

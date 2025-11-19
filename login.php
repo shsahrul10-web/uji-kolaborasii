@@ -173,16 +173,16 @@ if (isset($_POST['login'])) {
 </head>
 <body>
     <div class="login-container">
-        <h2>Login</h2>
+        <h2>Masuk</h2>
         <?php if (isset($error)) echo "<p class='error'>$error</p>"; ?>
         <form action="login.php" method="POST">
             <div class="form-group">
                 <input type="text" id="username" name="username" required>
-                <label for="username">Username</label>
+                <label for="username">Namapengguna</label>
             </div>
             <div class="form-group">
                 <input type="password" id="password" name="password" required>
-                <label for="password">Password</label>
+                <label for="password">sandi</label>
             </div>
             <button type="submit" name="login">Login</button>
         </form>

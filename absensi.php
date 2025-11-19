@@ -285,7 +285,7 @@ include 'config.php';
         <a href="dashboard.php">📊 Dashboard</a>
         <a href="siswa.php">👨‍🎓 Data Siswa</a>
         <a href="absensi.php" class="active">📝 Data Absensi</a>
-        <a href="logout.php">🚪 Logout</a>
+        <a href="logout.php">🚪 Keluar</a>
     </div>
     <div class="main">
         <div class="header">
@@ -296,14 +296,18 @@ include 'config.php';
             <h2>Tambah Data Absensi</h2>
             <form action="absensi.php" method="POST">
                 <div class="form-group">
-                    <label for="nama_siswa">Nama Siswa:</label>
-                    <input type="text" id="nama_siswa" name="nama_siswa" required>
-                </div>
-                <div class="form-group">
-                    <label for="jenis_kelamin">Jenis Kelamin:</label>
-                    <select id="jenis_kelamin" name="jenis_kelamin" required>
-                        <option value="Laki-laki">Laki-laki</option>
-                        <option value="Perempuan">Perempuan</option>
+                    <label for="student_id">Nama Siswa:</label>
+                    <select id="student_id" name="student_id" required>
+                        <option value="">Pilih Siswa</option>
+                        <?php
+                        $sql_students = "SELECT id, nama_siswa, jenis_kelamin FROM students ORDER BY nama_siswa";
+                        $result_students = $conn->query($sql_students);
+                        if ($result_students->num_rows > 0) {
+                            while($student = $result_students->fetch_assoc()) {
+                                echo "<option value='" . $student["id"] . "'>" . $student["nama_siswa"] . " (" . $student["jenis_kelamin"] . ")</option>";
+                            }
+                        }
+                        ?>
                     </select>
                 </div>
                 <div class="form-group">
@@ -339,28 +343,10 @@ include 'config.php';
 
             <?php
             if (isset($_POST['submit'])) {
-                $nama_siswa = $_POST['nama_siswa'];
-                $jenis_kelamin = $_POST['jenis_kelamin'];
+                $student_id = $_POST['student_id'];
                 $hari = $_POST['hari'];
                 $tanggal = $_POST['tanggal'];
                 $kehadiran = $_POST['kehadiran'];
-
-                // Check if student exists, if not, add them
-                $sql_check = "SELECT id FROM students WHERE nama_siswa = '$nama_siswa'";
-                $result_check = $conn->query($sql_check);
-
-                if ($result_check->num_rows > 0) {
-                    $student_id = $result_check->fetch_assoc()['id'];
-                } else {
-                    // Add new student
-                    $sql_insert_student = "INSERT INTO students (nama_siswa, jenis_kelamin) VALUES ('$nama_siswa', '$jenis_kelamin')";
-                    if ($conn->query($sql_insert_student) === TRUE) {
-                        $student_id = $conn->insert_id;
-                    } else {
-                        echo "<div class='success-message' style='background: rgba(231, 76, 60, 0.1); color: #e74c3c; border-left-color: #e74c3c;'>Error adding student: " . $conn->error . "</div>";
-                        exit();
-                    }
-                }
 
                 $sql = "INSERT INTO absensi (student_id, hari, tanggal, kehadiran) VALUES ('$student_id', '$hari', '$tanggal', '$kehadiran')";
 

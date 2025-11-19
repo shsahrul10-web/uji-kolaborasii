@@ -20,7 +20,7 @@ if (isset($_POST['cancel_logout']) || !isset($_SESSION['username'])) {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Logout - Absensi Kelas</title>
+    <title>Keluar - Absensi Kelas</title>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
@@ -148,7 +148,7 @@ if (isset($_POST['cancel_logout']) || !isset($_SESSION['username'])) {
 </head>
 <body>
     <div class="logout-container">
-        <h2>Konfirmasi Logout</h2>
+        <h2>Konfirmasi Keluar</h2>
         <div class="user-info">
             <h3><?php echo htmlspecialchars($_SESSION['username']); ?></h3>
             <p>Administrator - Sistem Absensi Kelas</p>
@@ -159,7 +159,7 @@ if (isset($_POST['cancel_logout']) || !isset($_SESSION['username'])) {
         </div>
         <form method="POST">
             <div class="button-group">
-                <button type="submit" name="confirm_logout" class="btn logout-btn">Ya, Logout</button>
+                <button type="submit" name="confirm_logout" class="btn logout-btn">Ya, Keluar</button>
                 <button type="submit" name="cancel_logout" class="btn cancel-btn">Batal</button>
             </div>
         </form>
